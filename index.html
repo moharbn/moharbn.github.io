@@ -1,34 +1,365 @@
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohaa☆</title>
-    <link href="/all.css" rel="stylesheet" type="text/css" media="all">
-    <style>
-    </style>
-  </head>
-  <body>
-    <div class="box">
-      <div class="boxtop">
-        <div class="title">Professional video editor - Mohaa.rbn</div>
-      </div>
-      <div class="boxmid">
-        <div class="boxmid-left">
-          <h3>blarg</h3>
-          <div class="blogpost">
-            <a href="https://www.instagram.com/mohaa.rbn/">link</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☆</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 28px 16px;
+      min-height: 100vh;
+    }
+
+
+    .main-wrapper {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid #ffffff;
+      background-color: #000000;
+    }
+
+
+    .header-banner {
+      width: 100%;
+      height: 82px;
+      background: linear-gradient(
+        to bottom,
+        #dcdcdc 0%,
+        #a8a8a8 35%,
+        #555555 68%,
+        #141414 88%,
+        #000000 100%
+      );
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+
+    .header-banner h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 38px;
+      font-weight: normal;
+      font-style: italic;
+      color: #f6f4d2;
+      letter-spacing: -0.5px;
+
+      -webkit-text-stroke: 1px #000000;
+      text-shadow:
+        -1px -1px 0 #000000,
+         1px -1px 0 #000000,
+        -1px  1px 0 #000000,
+         1px  1px 0 #000000,
+         1px  2px 1px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+
+
+    .content-grid {
+      display: flex;
+      flex-direction: row;
+      min-height: 360px;
+      padding-top: 24px;
+    }
+
+    .left-column {
+      width: 40%;
+      padding: 36px 20px 30px 14px;
+      text-align: left;
+    }
+
+
+    .vertical-divider {
+      width: 1px;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+
+    .right-column {
+      width: 60%;
+      padding: 36px 14px 30px 20px;
+      text-align: right;
+    }
+
+
+    h2.section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+  
+    a.retro-link {
+      color: #00ffff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    a.retro-link:hover {
+      color: #ffffff;
+      background-color: #004444;
+    }
+
+    a.retro-link:visited {
+      color: #00ffff;
+    }
+
+
+    .link-item {
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+
+    .right-column p {
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .right-column p em {
+      font-style: italic;
+    }
+
+    .tools-section {
+      margin-top: 22px;
+    }
+
+    .tools-section h2.section-title {
+      margin-bottom: 16px;
+    }
+
+ 
+    .retro-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.75);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .retro-modal-backdrop.active {
+      display: flex;
+    }
+
+    .retro-modal {
+      background-color: #000000;
+      border: 1px solid #ffffff;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .retro-modal-header {
+      background: linear-gradient(to bottom, #cccccc, #333333);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff;
+    }
+
+    .retro-modal-header span {
+      font-style: italic;
+      font-weight: bold;
+      color: #f6f4d2;
+      text-shadow: 1px 1px 0 #000000;
+      font-size: 14px;
+    }
+
+    .retro-close-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .retro-close-btn:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .retro-modal-body {
+      padding: 16px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .calc-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .retro-input {
+      background: #000000;
+      border: 1px solid #ffffff;
+      color: #00ffff;
+      padding: 4px 6px;
+      font-family: monospace;
+      font-size: 13px;
+      width: 90px;
+    }
+
+    @media (max-width: 640px) {
+      .header-banner {
+        height: 68px;
+      }
+      .header-banner h1 {
+        font-size: 24px;
+      }
+      .content-grid {
+        flex-direction: column;
+        padding-top: 12px;
+      }
+      .left-column,
+      .right-column {
+        width: 100%;
+        padding: 20px 14px;
+      }
+      .vertical-divider {
+        width: 100%;
+        height: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="main-wrapper">
+
+    <header class="header-banner">
+      <h1>☆Edito tus videos☆</h1>
+    </header>
+
+
+    <main class="content-grid">
+ 
+      <section class="left-column">
+        <h2 class="section-title">reels</h2>
+        <div class="link-item">
+          <a href="#reel" class="retro-link" onclick="openRetroModal('reel'); return false;">demo reel</a> 2026
+        </div>
+        <div class="link-item">
+          <a href="#cuts" class="retro-link" onclick="openRetroModal('cuts'); return false;">rough cuts</a> archive
+        </div>
+      </section>
+
+
+      <div class="vertical-divider" aria-hidden="true"></div>
+
+      <section class="right-column">
+        <h2 class="section-title">info</h2>
+        <p>Esta es mi página, soy <em>Moha</em>. 18 años, Madrid </p>
+        <p>Se editar todo tipo de videos xd</p>
+        <p>Estoy abierto a experimentar con cualquier estilo</p>
+        <p>A la izquierda tienes mis trabajos :) </p>
+
+        <div class="tools-section">
+          <h2 class="section-title">??</h2>
+          <div>
+            <a href="#timecode" class="retro-link" onclick="openRetroModal('timecode'); return false;">timecode / frames calculator</a>
           </div>
         </div>
-        <div class="boxmid-right">
-          <h3>info</h3>
-          <p>Bienvenido a mi portfolio "<i>xd</i>". (Actualmente en obras).</p>
-          <p>Llevo editando videos desde 2019</p>
-          <p>Sigueme en @mohaa.rbn para + info</p>
-          <p>tal vez pongo algo más aquí</p>
-          <h3>tools</h3>
-          <p><a href="htest">html/css/js tester</a></p>
-        </div>
+      </section>
+    </main>
+  </div>
+
+ 
+  <div id="retroBackdrop" class="retro-modal-backdrop" onclick="closeRetroModal(event)">
+    <div class="retro-modal" onclick="event.stopPropagation()">
+      <div class="retro-modal-header">
+        <span id="modalTitle">tool</span>
+        <button type="button" class="retro-close-btn" onclick="forceCloseModal()">X</button>
       </div>
+      <div id="modalContent" class="retro-modal-body"></div>
     </div>
-  </body>
+  </div>
+
+  <script>
+
+    function openRetroModal(type) {
+      const backdrop = document.getElementById('retroBackdrop');
+      const title = document.getElementById('modalTitle');
+      const content = document.getElementById('modalContent');
+
+      if (type === 'reel') {
+        title.textContent = 'demo_reel_final_v4_FINAL2.mp4';
+        content.innerHTML = `
+          <p style="margin-bottom: 10px;">codec: ProRes 422 HQ / 23.976 fps</p>
+          <p style="margin-bottom: 10px; color: #cccccc;">[offline media - relink footage to preview]</p>
+          <p>duration: 00:01:42:08</p>
+        `;
+      } else if (type === 'cuts') {
+        title.textContent = 'rough cuts archive';
+        content.innerHTML = `
+          <p style="margin-bottom: 8px;">- music_video_cut03.mov (03:14)</p>
+          <p style="margin-bottom: 8px;">- commercial_grade_test.mp4 (00:30)</p>
+          <p>- documentary_assembly_v1.mov (14:22)</p>
+        `;
+      } else if (type === 'timecode') {
+        title.textContent = 'timecode / frames calculator';
+        content.innerHTML = `
+          <p>Convert seconds to frames:</p>
+          <div class="calc-row">
+            <label for="secInput">Sec:</label>
+            <input id="secInput" class="retro-input" type="number" value="10" min="0" oninput="calcFrames()" />
+            <label for="fpsInput">FPS:</label>
+            <select id="fpsInput" class="retro-input" onchange="calcFrames()">
+              <option value="23.976">23.976</option>
+              <option value="24" selected>24</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+              <option value="60">60</option>
+            </select>
+          </div>
+          <p id="frameResult" style="margin-top: 12px; color: #00ffff;">Total: 240 frames</p>
+        `;
+      }
+
+      backdrop.classList.add('active');
+    }
+
+    function calcFrames() {
+      const sec = parseFloat(document.getElementById('secInput').value) || 0;
+      const fps = parseFloat(document.getElementById('fpsInput').value) || 24;
+      const frames = Math.round(sec * fps);
+      document.getElementById('frameResult').textContent = 'Total: ' + frames + ' frames';
+    }
+
+    function forceCloseModal() {
+      document.getElementById('retroBackdrop').classList.remove('active');
+    }
+
+    function closeRetroModal(e) {
+      if (e.target.id === 'retroBackdrop') {
+        forceCloseModal();
+      }
+    }
+  </script>
+</body>
 </html>
